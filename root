@@ -71,3 +71,15 @@
     document.getElementById('betaUrl').textContent = FORM_URL;
   }
 </script>
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ContentConfetti — Beta</title>
+</head>
+<body style="font-family:system-ui;margin:40px">
+  <h1>ContentConfetti 🎉</h1>
+  <p>If you can read this, GitHub Pages is working.</p>
+</body>
+</html>
