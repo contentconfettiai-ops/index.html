@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ContentConfetti — Beta</title>
+  <style>
+    :root{--pink:#db2777;}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1f2937;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,223,186,.6) 0 12%, transparent 13%),
+        radial-gradient(circle at 80% 20%, rgba(186,255,201,.6) 0 10%, transparent 11%),
+        radial-gradient(circle at 30% 80%, rgba(186,225,255,.6) 0 12%, transparent 13%),
+        radial-gradient(circle at 70% 70%, rgba(255,186,244,.6) 0 10%, transparent 11%),
+        linear-gradient(to bottom,#fff7fb,#fef9e6,#f1fbff);
+      background-attachment: fixed;
+    }
+    header,footer{background:#ffffffcc;backdrop-filter:blur(6px);border-bottom:1px solid #eee}
+    .wrap{max-width:960px;margin:auto;padding:16px}
+    .cta{display:inline-block;background:var(--pink);color:#fff;font-weight:700;padding:.85rem 1.35rem;border-radius:12px;text-decoration:none}
+    .card{background:#fff;border:1px solid #eee;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06);padding:24px}
+    .muted{color:#6b7280}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;">
+    <strong style="color:var(--pink);font-size:18px">ContentConfetti 🎉</strong>
+    <a class="cta" href="#signup">Start Free</a>
+  </div>
+</header>
+
+<main class="wrap" style="padding:40px 16px 16px;">
+  <h1 style="color:var(--pink);margin:0 0 8px 0;">Turn 1 episode into 20 posts — in minutes</h1>
+  <p style="margin:0 0 24px 0;">Paste your transcript. We’ll email a blog summary, 5 IG captions, 10 tweets, and 3 short scripts.</p>
+  <a class="cta" href="#signup">Get Early Access</a>
+</main>
+
+<section id="signup" class="wrap" style="padding:24px 16px 60px;">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--pink);text-align:center;">Get early access</h2>
+    <p class="muted" style="text-align:center;margin-top:0">Open the beta form in a new tab. No login required.</p>
+
+    <!-- Add your Google Form link in Step 2 -->
+    <p style="text-align:center;margin:20px 0 8px">
+      <a class="cta" href="#" id="betaLink" target="_blank" rel="noopener">Open Beta Form</a>
+    </p>
+    <pre id="betaUrl" class="muted" style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e5e7eb;padding:12px;border-radius:12px;overflow:auto;">(add your form link later)</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="padding:16px 16px 24px;font-size:14px;color:#6b7280;">
+    © <span id="y"></span> ContentConfetti — Make every post a party 🎊
+  </div>
+</footer>
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+  const FORM_URL = ""; // paste your /viewform link when you have it
+  if (FORM_URL) {
+    document.getElementById('betaLink').href = FORM_URL;
+    document.getElementById('betaUrl').textContent = FORM_URL;
+  }<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+  // When you have your Form link, replace FORM_URL below with the real /viewform link
+  const FORM_URL = "PASTE_YOUR_VIEWFORM_LINK_HERE";
+  if (FORM_URL) {
+    document.getElementById('betaLink').href = FORM_URL;
+    document.getElementById('betaUrl').textContent = FORM_URL;
+  }
+</script>
