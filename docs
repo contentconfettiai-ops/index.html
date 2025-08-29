@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ContentConfetti — Start Your First Drop</title>
+  <style>
+    body { font-family: Inter, system-ui, Arial, sans-serif; margin: 0; padding: 2rem; background:#fff; color:#1a1a1a; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .card { border:1px solid #e5e5e5; border-radius:16px; padding: 1.25rem; }
+    .btn { background:#e91e63; color:#fff; padding:0.75rem 1rem; border-radius:12px; border:0; font-weight:600; cursor:pointer; }
+    input, textarea { width:100%; padding:0.65rem 0.8rem; border:1px solid #d1d1d1; border-radius:10px; }
+    label { font-size:0.9rem; font-weight:600; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+    .note { color:#666; font-size:0.9rem; margin:.5rem 0 1rem; }
+    .ok { background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:0.8rem 1rem; border-radius:12px; margin:0 0 1rem 0; display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ContentConfetti</h1>
+    <p>Make one thing. We’ll make it rain. Drop your first source below.</p>
+
+    <div id="ok" class="ok">🎉 Thanks! Your form was sent. We’ll reply shortly.</div>
+
+    <div class="card">
+      <p class="note">This form emails via Formspree. No backend needed.</p>
+      <form action="https://formspree.io/f/xjkoddll" method="POST">
+        <div class="row">
+          <div>
+            <label for="name">Name</label><br/>
+            <input id="name" name="name" required />
+          </div>
+          <div>
+            <label for="email">Email</label><br/>
+            <input id="email" type="email" name="email" required />
+          </div>
+        </div>
+        <div style="margin-top:.75rem">
+          <label for="source_link">Link to your long-form source</label><br/>
+          <input id="source_link" name="source_link" placeholder="https://..." required />
+        </div>
+        <div style="margin-top:.75rem">
+          <label for="notes">Notes</label><br/>
+          <textarea id="notes" name="notes" rows="5" placeholder="Brand voice, platform targets, exclusions…"></textarea>
+        </div>
+        <!-- Anti-bot honeypot -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+        <!-- Subject + success redirect -->
+        <input type="hidden" name="_subject" value="New ContentConfetti intake" />
+        <input type="hidden" name="_next" value="/?success=1" />
+        <div style="margin-top:1rem">
+          <button class="btn" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+    <p class="note">Tip: Verify your email in Formspree so messages forward to your inbox.</p>
+  </div>
+
+  <script>
+    const usp = new URLSearchParams(window.location.search);
+    if (usp.get('success') === '1') document.getElementById('ok').style.display = 'block';
+  </script>
+</body>
+</html>
