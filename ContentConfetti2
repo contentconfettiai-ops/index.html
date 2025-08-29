@@ -1,0 +1,184 @@
+export default function ContentConfettiSite() {
+  const [justSubmitted, setJustSubmitted] = React.useState(false);
+  React.useEffect(() => {
+    const usp = new URLSearchParams(window.location.search);
+    if (usp.get('success') === '1') setJustSubmitted(true);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-white text-zinc-900">
+      {/* Header */}
+      <header className="border-b border-zinc-200">
+        <div className="mx-auto max-w-6xl px-4 py-5 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-6 w-6 rounded-full bg-pink-600" />
+            <h1 className="text-xl font-extrabold tracking-tight">ContentConfetti</h1>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#how" className="hover:opacity-70">How it works</a>
+            <a href="#packages" className="hover:opacity-70">Packages</a>
+            <a href="#contact" className="hover:opacity-70">Start</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="bg-gradient-to-b from-pink-50 to-white">
+        <div className="mx-auto max-w-6xl px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">
+              Make one thing. <span className="text-pink-600">We’ll make it rain.</span>
+            </h2>
+            <p className="mt-4 text-lg text-zinc-700">
+              From a single video, we craft clips, carousels, Pins, emails & blogs—ready to publish in 72 hours.
+            </p>
+            <div className="mt-6 flex gap-3">
+              <a href="#contact" className="px-5 py-3 rounded-2xl bg-pink-600 text-white font-semibold shadow hover:shadow-md">Start with Spark</a>
+              <a href="#packages" className="px-5 py-3 rounded-2xl bg-zinc-900 text-white font-semibold hover:bg-zinc-800">See Packages</a>
+            </div>
+            <p className="mt-3 text-sm text-zinc-500">Soft guarantee: If we miss 72 hours, you get an extra carousel—on us.</p>
+          </div>
+          <div className="relative">
+            <div className="rounded-3xl border border-zinc-200 p-6 shadow-sm">
+              <ul className="grid grid-cols-2 gap-3 text-sm">
+                {[
+                  '3–8 short clips',
+                  'Carousel (6–10 slides)',
+                  '5–8 Pinterest Pins',
+                  'Email draft',
+                  'SEO blog (plan/draft)',
+                  'Captions + hashtags',
+                  'Thumbnails',
+                  'Scheduling (Pro)'
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-pink-600" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how" className="mx-auto max-w-6xl px-4 py-16">
+        <h3 className="text-2xl font-bold">How it works</h3>
+        <div className="mt-6 grid md:grid-cols-3 gap-6">
+          {[{
+            title: 'Drop your source',
+            body: 'Share your video/podcast/blog + brand notes.'
+          }, {
+            title: 'We edit & write',
+            body: 'We cut clips, draft carousels, Pins, emails & blog.'
+          }, {
+            title: 'Approve & publish',
+            body: 'One revision round. Optionally we schedule posts (Pro).'
+          }].map((c) => (
+            <div key={c.title} className="rounded-2xl border border-zinc-200 p-6">
+              <h4 className="font-semibold">{c.title}</h4>
+              <p className="mt-2 text-zinc-600 text-sm">{c.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Packages */}
+      <section id="packages" className="bg-zinc-50 border-y border-zinc-200">
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <h3 className="text-2xl font-bold">Packages</h3>
+          <div className="mt-6 grid md:grid-cols-3 gap-6">
+            {[{
+              name: 'Spark', price: '$349/mo', points: ['1 source/week (≤45m)','3 clips','1 carousel','5 Pins','10 captions','1 email','Blog outline']
+            },{
+              name: 'Glow', price: '$749/mo', points: ['2 sources/week (≤60m)','5 clips','2 carousels','8 Pins','20 captions','1 email','Full blog draft']
+            },{
+              name: 'Gala', price: '$1,600/mo', points: ['4 sources/week','8 clips','3 carousels','10 Pins','2 emails','SEO blog','Scheduling (2 platforms)']
+            }].map((p) => (
+              <div key={p.name} className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-lg font-semibold">{p.name}</h4>
+                  <span className="text-pink-600 font-bold">{p.price}</span>
+                </div>
+                <ul className="mt-4 space-y-2 text-sm text-zinc-700">
+                  {p.points.map(pt => (
+                    <li key={pt} className="flex gap-2 items-start"><span className="mt-1 h-2 w-2 rounded-full bg-pink-600"/> {pt}</li>
+                  ))}
+                </ul>
+                <a href="#contact" className="mt-5 inline-block px-4 py-2 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800">Start with {p.name}</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact / Intake */}
+      <section id="contact" className="mx-auto max-w-6xl px-4 py-16">
+        <h3 className="text-2xl font-bold">Start your first drop</h3>
+        {justSubmitted && (
+          <div className="mt-4 rounded-2xl border border-green-200 bg-green-50 p-4 text-green-800">
+            🎉 Thanks! Your form was sent. We’ll reply shortly.
+          </div>
+        )}
+        <p className="mt-2 text-zinc-600">You’re on <strong>GitHub Pages + Formspree</strong>. Replace the endpoint below and deploy. On success, this page shows a confirmation banner.</p>
+
+        {/* OPTION A: Tally embed (kept for fallback) */}
+        <details className="mt-6 group">
+          <summary className="cursor-pointer text-sm text-zinc-700">Prefer Tally embed instead? Click to reveal</summary>
+          <div className="mt-4 rounded-2xl border border-zinc-200 overflow-hidden">
+            <iframe
+              src="https://tally.so/r/REPLACE_TALLY_FORM_ID"
+              width="100%"
+              height="600"
+              title="ContentConfetti Intake"
+              className="w-full"
+            />
+          </div>
+        </details>
+
+        {/* OPTION B: Formspree email relay (active) */}
+        <div className="mt-8 rounded-2xl border border-zinc-200 p-4">
+          <p className="text-sm text-zinc-600">1) Create a form at <a className="underline" href="https://formspree.io" target="_blank" rel="noreferrer">Formspree.io</a> → copy your endpoint. 2) Replace <code>YOUR_FORMSPREE_ENDPOINT</code> in <code>action</code>. 3) Commit & push to GitHub Pages.</p>
+          <form
+            action="https://formspree.io/f/xjkoddll"
+            method="POST"
+            className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4"
+          >
+            <div className="col-span-1">
+              <label className="block text-sm font-medium" htmlFor="name">Name</label>
+              <input id="name" name="name" required className="mt-1 w-full rounded-xl border border-zinc-300 px-3 py-2" />
+            </div>
+            <div className="col-span-1">
+              <label className="block text-sm font-medium" htmlFor="email">Email</label>
+              <input id="email" type="email" name="email" required className="mt-1 w-full rounded-xl border border-zinc-300 px-3 py-2" />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium" htmlFor="source_link">Link to your long‑form source</label>
+              <input id="source_link" name="source_link" placeholder="https://..." required className="mt-1 w-full rounded-xl border border-zinc-300 px-3 py-2" />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium" htmlFor="notes">Notes</label>
+              <textarea id="notes" name="notes" rows={4} className="mt-1 w-full rounded-xl border border-zinc-300 px-3 py-2" />
+            </div>
+            {/* Anti‑bot honeypot */}
+            <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
+            {/* Subject override (optional) */}
+            <input type="hidden" name="_subject" value="New ContentConfetti intake" />
+            {/* Success redirect to same page with ?success=1 */}
+            <input type="hidden" name="_next" value="/?success=1" />
+            <button type="submit" className="md:col-span-2 mt-2 px-5 py-3 rounded-2xl bg-pink-600 text-white font-semibold">Send</button>
+          </form>
+          <p className="mt-3 text-xs text-zinc-500">Tip: In Formspree, verify your email to enable live submissions. Free tier allows a limited number of sends/month.</p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-zinc-200">
+        <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-zinc-500">
+          © {new Date().getFullYear()} ContentConfetti · Sprinkle once. Shine everywhere.
+        </div>
+      </footer>
+    </div>
+  );
+}
